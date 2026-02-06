@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>T8 - Bảng cửu chương</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>T8: Tạo bảng cửu chương</h2>
+
+    <input type="number" id="number" placeholder="Nhập số">
+    <button onclick="generateMultiplicationTable()">Tạo bảng</button>
+
+    <pre id="table-output"></pre>
+
+    <script>
+        function generateMultiplicationTable() {
+            const n = document.getElementById("number").value;
+            let output = "";
+
+            for (let i = 1; i <= 10; i++) {
+                output += `${n} x ${i} = ${n * i}\n`;
+            }
+
+            document.getElementById("table-output").textContent = output;
+        }
+    </script>
+</body>
+</html>

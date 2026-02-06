@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>T7 - Tính tổng mảng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>T7: Tính tổng mảng</h2>
+
+    <p>Tổng mảng là: <span id="sum-output"></span></p>
+
+    <script>
+        const numbers = [1, 5, 10, 2];
+        const sum = numbers.reduce((acc, cur) => acc + cur, 0);
+        document.getElementById("sum-output").textContent = sum;
+    </script>
+</body>
+</html>

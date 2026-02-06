@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>T3 - Lọc danh sách</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <h2>T3: Lọc danh sách</h2>
+
+    <input type="text" id="search" placeholder="Nhập để tìm..." onkeyup="filterList()">
+
+    <ul id="my-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>NodeJS</li>
+    </ul>
+
+    <script>
+        
+        function filterList() {
+            
+            const filter = document.getElementById("search").value.toUpperCase();
+            const list = document.getElementById("my-list").getElementsByTagName("li");
+            
+            for (let i = 0; i < list.length; i++) {
+                const text = list[i].textContent || list[i].innerText;
+                list[i].style.display = text.toUpperCase().indexOf(filter) > -1 ? "" : "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

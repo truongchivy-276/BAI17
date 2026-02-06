@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>TK8 - Hex sang RGB</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>TK8: Chuyển đổi màu Hex sang RGB</h2>
+
+    <input type="text" id="hex" placeholder="#FF0000">
+    <button onclick="convert()">Chuyển đổi</button>
+
+    <p id="output"></p>
+
+    <script>
+        function hexToRgb(hex) {
+            const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+            hex = hex.replace(shorthandRegex, function(m, r, g, b) {
+                return r + r + g + g + b + b;
+            });
+
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result
+                ? `rgb(${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)})`
+                : null;
+        }
+
+        function convert() {
+            const hex = document.getElementById("hex").value;
+            const rgb = hexToRgb(hex);
+            document.getElementById("output").textContent =
+                rgb ? rgb : "Mã Hex không hợp lệ";
+        }
+    </script>
+</body>
+</html>
